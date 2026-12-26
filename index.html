@@ -246,6 +246,27 @@
     overflow: hidden;
   }
 
+  /* Off-screen YouTube audio player (music only) */
+  .yt-audio {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    width: 320px;
+    height: 180px;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .yt-audio iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    pointer-events: none;
+  }
+
   /* Thin divider */
   .divider {
     width: 44px;
@@ -577,7 +598,7 @@
 </head>
 <body>
 
-<audio id="bgm" src="bgm.mp3" autoplay loop playsinline preload="auto"></audio>
+<div id="ytAudio" class="yt-audio" aria-hidden="true"></div>
 
 <button id="musicBtn" class="music-btn" type="button" aria-label="배경음악 재생 또는 일시정지">
   <span class="music-bars" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -589,7 +610,7 @@
   <header class="hero reveal in">
     <p class="hero-date">2027 · 06 · 12</p>
     <div class="hero-frame">
-      <img src="images/photo1_elevator_hug.jpg" alt="엘리베이터 안 웨딩 사진" data-full>
+      <img src="images/couple_01.jpg" alt="푸른 바다를 바라보며 스카이캡슐에 나란히 앉은 두 사람" data-full>
     </div>
     <h1 class="hero-names">명웅<span class="amp">&amp;</span>예지</h1>
     <p class="hero-meta">
@@ -658,24 +679,29 @@
   <section aria-label="사진">
     <div class="gallery">
       <figure class="photo-item reveal">
-        <img src="images/photo6_hallway_walk.jpg" alt="복도를 함께 걷는 모습" data-full>
+        <img src="images/couple_02.jpg" alt="단풍 잎이 내려앉은 산책로에서 나란히" data-full>
       </figure>
 
       <div class="photo-row reveal">
-        <img src="images/photo4_hallway_bouquet.jpg" alt="부케를 들고 마주 본 모습" data-full>
-        <img src="images/photo5_elevator_kiss.jpg" alt="엘리베이터 안 커플 사진" data-full>
+        <img src="images/couple_03.jpg" alt="육회 한 접시 앞에서 브이를 그린 두 사람" data-full>
+        <img src="images/couple_04.jpg" alt="창가 카페에서 나란히 브이를 그린 오후" data-full>
       </div>
 
       <figure class="photo-item reveal">
-        <img src="images/photo7_bed_jump.jpg" alt="함께 웃으며 뛰는 모습" data-full>
+        <img src="images/couple_05.jpg" alt="해 질 무렵 전철역 플랫폼에서" data-full>
+      </figure>
+
+      <div class="photo-row reveal">
+        <img src="images/couple_06.jpg" alt="노을 진 잔디 언덕에 선 예지" data-full>
+        <img src="images/couple_07.jpg" alt="같은 언덕에 선 명웅" data-full>
+      </div>
+
+      <figure class="photo-item reveal">
+        <img src="images/couple_08.jpg" alt="밤 차 안에서 나란히 찍은 셀카" data-full>
       </figure>
 
       <figure class="photo-item reveal">
-        <img src="images/photo2_night_road.jpg" alt="가로등 아래 밤길" data-full>
-      </figure>
-
-      <figure class="photo-item reveal">
-        <img src="images/photo3_snow.jpg" alt="눈밭에 나란히 누워 웃는 모습" data-full>
+        <img src="images/couple_09.jpg" alt="강가 돗자리에 앉아 강을 바라보는 뒷모습" data-full>
       </figure>
     </div>
   </section>
@@ -763,11 +789,16 @@
 
 <script>
   (function () {
-    // 1. Background music: try autoplay immediately, fallback seamlessly to first user gesture
-    var bgm = document.getElementById("bgm");
+    // 1. Background music — 최유리 〈그래도〉 (Still), played through the official YouTube IFrame Player.
+    //    Nothing is downloaded or hosted here; the song starts from the chorus highlight on the first tap.
+    var MUSIC_VIDEO_ID = "UvEzuCWBNUk";
+    var MUSIC_START = 65; // chorus "내 사랑 나에게로 와" (~1:07) 직전부터
     var musicBtn = document.getElementById("musicBtn");
     var musicLabel = document.getElementById("musicLabel");
     var musicHint = document.getElementById("musicHint");
+    var ytPlayer = null;
+    var musicReady = false;
+    var soundOn = false;
     var userPaused = false;
 
     function updateMusicUI(playing) {
@@ -778,34 +809,40 @@
       }
     }
 
-    function tryPlay() {
-      if (userPaused) return;
-      var p = bgm.play();
-      if (p && typeof p.then === "function") {
-        p.then(function () {
-          updateMusicUI(true);
-        }).catch(function () {
-          updateMusicUI(false);
-        });
-      }
+    function musicState() {
+      if (!musicReady || !ytPlayer || typeof ytPlayer.getPlayerState !== "function") return -1;
+      return ytPlayer.getPlayerState();
     }
 
-    bgm.volume = 0.72;
-    bgm.addEventListener("play", function () { updateMusicUI(true); });
-    bgm.addEventListener("pause", function () { updateMusicUI(false); });
+    function startMusic() {
+      if (!musicReady || userPaused) return;
+      if (musicState() === 0) {
+        ytPlayer.seekTo(MUSIC_START, true); // ended → back to the highlight
+      }
+      if (musicState() !== 1) ytPlayer.playVideo();
+    }
 
-    tryPlay();
+    function removeUnlockListeners() {
+      unlockEvents.forEach(function (ev) {
+        window.removeEventListener(ev, unlock, true);
+      });
+    }
+
+    function turnSoundOn() {
+      if (!musicReady || userPaused) return;
+      if (!soundOn) {
+        soundOn = true;
+        ytPlayer.unMute();
+        ytPlayer.setVolume(72);
+      }
+      startMusic();
+      updateMusicUI(musicState() === 1);
+    }
 
     var unlockEvents = ["touchstart", "pointerdown", "click", "scroll"];
-    function unlock() {
-      if (!userPaused && bgm.paused) {
-        tryPlay();
-      }
-      if (!bgm.paused) {
-        unlockEvents.forEach(function (ev) {
-          window.removeEventListener(ev, unlock, true);
-        });
-      }
+    function unlock(e) {
+      if (e && e.target && musicBtn.contains(e.target)) return;
+      turnSoundOn();
     }
     unlockEvents.forEach(function (ev) {
       window.addEventListener(ev, unlock, { passive: true, capture: true });
@@ -813,14 +850,77 @@
 
     musicBtn.addEventListener("click", function (e) {
       e.stopPropagation();
-      if (bgm.paused) {
-        userPaused = false;
-        tryPlay();
-      } else {
+      if (!musicReady) return;
+      if (musicState() === 1 && soundOn) {
         userPaused = true;
-        bgm.pause();
+        ytPlayer.pauseVideo();
+        updateMusicUI(false);
+      } else {
+        userPaused = false;
+        turnSoundOn();
       }
     });
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytPlayer = new YT.Player("ytAudio", {
+        width: "320",
+        height: "180",
+        videoId: MUSIC_VIDEO_ID,
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          playsinline: 1,
+          iv_load_policy: 3,
+          modestbranding: 1,
+          rel: 0,
+          start: MUSIC_START,
+          enablejsapi: 1,
+          origin: (location.protocol === "https:" || location.protocol === "http:") ? location.origin : undefined
+        },
+        events: {
+          onReady: function () {
+            musicReady = true;
+            ytPlayer.setVolume(72);
+            // Cue the chorus highlight without playing; the first tap anywhere starts it with sound.
+            ytPlayer.cueVideoById({ videoId: MUSIC_VIDEO_ID, startSeconds: MUSIC_START });
+          },
+          onStateChange: function (e) {
+            var s = e.data;
+            if (s === 1) {
+              updateMusicUI(soundOn);
+              if (soundOn) removeUnlockListeners();
+            } else if (s === 0) {
+              updateMusicUI(false);
+              if (!userPaused) {
+                ytPlayer.seekTo(MUSIC_START, true);
+                ytPlayer.playVideo();
+              }
+            } else {
+              updateMusicUI(false);
+            }
+          },
+          onError: function () {
+            // Embed blocked or video unavailable: hide the control instead of leaving a dead button.
+            musicReady = false;
+            musicBtn.style.display = "none";
+            if (musicHint) musicHint.classList.add("hidden");
+          }
+        }
+      });
+    };
+
+    var ytApiTag = document.createElement("script");
+    ytApiTag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(ytApiTag);
+
+    setTimeout(function () {
+      if (!musicReady) {
+        musicBtn.style.display = "none";
+        if (musicHint) musicHint.classList.add("hidden");
+      }
+    }, 12000);
 
     // 2. D-Day calculation (2027-06-12)
     var target = new Date(2027, 5, 12);
