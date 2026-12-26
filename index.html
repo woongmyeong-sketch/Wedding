@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>명웅 · 예지 모바일 청첩장</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://woongmyeong-sketch.github.io/wedding/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://woongmyeong-sketch.github.io/wedding/">
+<meta property="og:site_name" content="명웅 · 예지 결혼합니다">
+<meta property="og:title" content="명웅 · 예지 결혼합니다">
+<meta property="og:description" content="2027년 6월 12일(토) 오후 3시 30분 · 부천 라포레웨딩홀">
+<meta property="og:image" content="https://woongmyeong-sketch.github.io/wedding/images/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="명웅 · 예지 웨딩 사진">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="명웅 · 예지 결혼합니다">
+<meta name="twitter:description" content="2027년 6월 12일(토) 오후 3시 30분 · 부천 라포레웨딩홀">
+<meta name="twitter:image" content="https://woongmyeong-sketch.github.io/wedding/images/og-image.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%8D%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  /*
+   * Three things this page could be:
+   * 1) A warm film-print contact book laid on thick unbleached cotton-linen table cloth
+   * 2) A brushed-brass hotel elevator directory plate glowing in amber light
+   * 3) A slate-green botanical conservatory glasshouse label
+   *
+   * Chosen: #1 — a warm unbleached linen-sand solid canvas (#EFE9DD, dark mode #1C1814)
+   * matching the warm golden-amber vintage film photographs and the couple's "home" letter.
+   * No card shadows, no noisy gradients: generous vertical scroll, single solid ground,
+   * deep espresso ink (#2B231C), muted bronze-taupe secondary ink (#6E5D4C), thin hairline rules.
+   */
+
+  :root {
+    --bg: #EFE9DD;
+    --bg-soft: #E7DFCF;
+    --ink: #2B231C;
+    --muted: #665645;
+    --rule: rgba(43, 35, 28, 0.16);
+    --accent: #7A5C43;
+    --btn-bg: #2B231C;
+    --btn-ink: #F5F0E6;
+    --btn-outline-bg: transparent;
+    --pill-bg: rgba(239, 233, 221, 0.88);
+    --shadow-img: 0 18px 40px -24px rgba(34, 24, 15, 0.38);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1C1814;
+      --bg-soft: #25201A;
+      --ink: #F1EAE0;
+      --muted: #B9AA98;
+      --rule: rgba(241, 234, 224, 0.16);
+      --accent: #D2B08C;
+      --btn-bg: #F1EAE0;
+      --btn-ink: #1C1814;
+      --btn-outline-bg: transparent;
+      --pill-bg: rgba(28, 24, 20, 0.84);
+      --shadow-img: 0 18px 40px -20px rgba(0, 0, 0, 0.65);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: calc(56px + env(safe-area-inset-bottom));
+    overflow-x: hidden;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Subtle floating music controller */
+  .music-btn {
+    position: fixed;
+    top: calc(14px + env(safe-area-inset-top));
+    right: 16px;
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    background: var(--pill-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: var(--ink);
+    font-family: "Pretendard Variable", Pretendard, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.15s ease, opacity 0.2s ease;
+  }
+
+  .music-btn:active {
+    transform: scale(0.95);
+  }
+
+  .music-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 12px;
+    width: 12px;
+  }
+
+  .music-bars span {
+    display: block;
+    width: 2.5px;
+    background: var(--accent);
+    border-radius: 2px;
+    height: 4px;
+    transition: height 0.2s ease;
+  }
+
+  .music-btn.playing .music-bars span:nth-child(1) {
+    animation: bar 0.9s ease-in-out infinite;
+  }
+  .music-btn.playing .music-bars span:nth-child(2) {
+    animation: bar 0.9s ease-in-out 0.22s infinite;
+  }
+  .music-btn.playing .music-bars span:nth-child(3) {
+    animation: bar 0.9s ease-in-out 0.44s infinite;
+  }
+
+  @keyframes bar {
+    0%, 100% { height: 4px; }
+    50% { height: 12px; }
+  }
+
+  /* Soft reveal on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* HERO */
+  .hero {
+    padding: calc(74px + env(safe-area-inset-top)) 0 40px;
+    text-align: center;
+  }
+
+  .hero-date {
+    font-family: "Bodoni Moda", "Hahmlet", serif;
+    font-size: 16px;
+    letter-spacing: 0.24em;
+    color: var(--muted);
+    margin: 0 0 18px;
+  }
+
+  .hero-frame {
+    position: relative;
+    margin: 0 auto 28px;
+    max-width: 390px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-img);
+    background: var(--bg-soft);
+  }
+
+  .hero-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+    cursor: zoom-in;
+  }
+
+  .hero-names {
+    font-family: "Hahmlet", serif;
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    margin: 0 0 14px;
+    color: var(--ink);
+  }
+
+  .hero-names .amp {
+    font-family: "Bodoni Moda", serif;
+    font-weight: 400;
+    font-size: 24px;
+    color: var(--accent);
+    margin: 0 10px;
+    letter-spacing: 0;
+  }
+
+  .hero-meta {
+    margin: 0;
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.85;
+  }
+
+  .hero-meta strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .music-hint {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 12.5px;
+    color: var(--muted);
+    opacity: 0.85;
+  }
+
+  .music-hint.hidden {
+    opacity: 0;
+    pointer-events: none;
+    height: 0;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  /* Thin divider */
+  .divider {
+    width: 44px;
+    height: 1px;
+    background: var(--rule);
+    margin: 44px auto;
+  }
+
+  /* Editorial section */
+  section {
+    padding: 18px 0;
+  }
+
+  .sec-title {
+    font-family: "Hahmlet", serif;
+    font-size: 20px;
+    font-weight: 500;
+    text-align: center;
+    margin: 0 0 22px;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+  }
+
+  /* Calendar */
+  .cal-block {
+    padding: 26px 18px 22px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    text-align: center;
+  }
+
+  .cal-head {
+    font-family: "Bodoni Moda", "Hahmlet", serif;
+    font-size: 22px;
+    margin: 0 0 6px;
+    letter-spacing: 0.08em;
+  }
+
+  .cal-sub {
+    margin: 0 0 20px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px 2px;
+    max-width: 320px;
+    margin: 0 auto 18px;
+    font-size: 13.5px;
+  }
+
+  .cal-dow {
+    color: var(--muted);
+    font-size: 12px;
+    padding-bottom: 6px;
+  }
+
+  .cal-day {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cal-day.sun {
+    color: var(--accent);
+  }
+
+  .cal-day.target {
+    position: relative;
+    color: var(--btn-ink);
+    font-weight: 600;
+  }
+
+  .cal-day.target::before {
+    content: "";
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--btn-bg);
+    z-index: -1;
+  }
+
+  .dday {
+    font-family: "Hahmlet", serif;
+    font-size: 15px;
+    color: var(--ink);
+    margin: 4px 0 0;
+  }
+
+  .dday span {
+    color: var(--accent);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Photo Gallery flow */
+  .gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    margin: 8px 0;
+  }
+
+  .photo-item {
+    margin: 0;
+  }
+
+  .photo-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+    box-shadow: var(--shadow-img);
+    cursor: zoom-in;
+    background: var(--bg-soft);
+  }
+
+  .photo-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .photo-row img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    display: block;
+    border-radius: 10px;
+    box-shadow: var(--shadow-img);
+    cursor: zoom-in;
+    background: var(--bg-soft);
+  }
+
+  /* Location */
+  .venue-head {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .venue-name {
+    font-family: "Hahmlet", serif;
+    font-size: 21px;
+    font-weight: 500;
+    margin: 0 0 6px;
+  }
+
+  .venue-addr {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+
+  .map-box {
+    width: 100%;
+    height: 260px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    background: var(--bg-soft);
+    margin: 18px 0 14px;
+  }
+
+  .map-box iframe {
+    width: 100%;
+    height: 260px;
+    border: 0;
+    display: block;
+  }
+
+  .map-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .map-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 8px;
+    border-radius: 10px;
+    border: 1px solid var(--rule);
+    background: var(--btn-outline-bg);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+
+  .map-link:active {
+    transform: scale(0.97);
+    background: var(--bg-soft);
+  }
+
+  .addr-box {
+    margin: 0 0 18px;
+    padding: 13px 14px;
+    border-radius: 10px;
+    background: var(--bg-soft);
+    text-align: center;
+    font-size: 13.5px;
+    color: var(--ink);
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  .addr-box small {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .way-list {
+    margin: 22px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--rule);
+  }
+
+  .way-list li {
+    padding: 14px 2px;
+    border-bottom: 1px solid var(--rule);
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .way-list li strong {
+    display: block;
+    color: var(--ink);
+    font-weight: 600;
+    margin-bottom: 2px;
+    font-size: 14px;
+  }
+
+  .way-list a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Closing Letter */
+  .letter {
+    margin: 12px 0 24px;
+    padding: 40px 22px;
+    background: var(--bg-soft);
+    border-radius: 16px;
+    text-align: center;
+  }
+
+  .letter-text {
+    font-family: "Hahmlet", serif;
+    font-size: 15.5px;
+    line-height: 2.05;
+    color: var(--ink);
+    margin: 0;
+    word-break: keep-all;
+  }
+
+  .letter-text p {
+    margin: 0 0 22px;
+  }
+
+  .letter-text p:last-child {
+    margin-bottom: 0;
+  }
+
+  .letter-sign {
+    margin-top: 28px;
+    font-family: "Hahmlet", serif;
+    font-size: 15px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 18px 0 12px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(18, 14, 11, 0.94);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    cursor: zoom-out;
+  }
+
+  .lightbox.open {
+    display: flex;
+  }
+
+  .lightbox img {
+    max-width: 100%;
+    max-height: 88vh;
+    border-radius: 8px;
+    object-fit: contain;
+  }
+
+  /* Wide screen editorial feel */
+  @media (min-width: 720px) {
+    .wrap {
+      max-width: 560px;
+    }
+    .hero-names {
+      font-size: 34px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<audio id="bgm" src="bgm.mp3" autoplay loop playsinline preload="auto"></audio>
+
+<button id="musicBtn" class="music-btn" type="button" aria-label="배경음악 재생 또는 일시정지">
+  <span class="music-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+  <span id="musicLabel">음악</span>
+</button>
+
+<main class="wrap">
+  <!-- HERO -->
+  <header class="hero reveal in">
+    <p class="hero-date">2027 · 06 · 12</p>
+    <div class="hero-frame">
+      <img src="images/photo1_elevator_hug.jpg" alt="엘리베이터 안 웨딩 사진" data-full>
+    </div>
+    <h1 class="hero-names">명웅<span class="amp">&amp;</span>예지</h1>
+    <p class="hero-meta">
+      <strong>2027년 6월 12일 토요일 오후 3시 30분</strong><br>
+      부천 라포레웨딩홀 (다승프라자 7~8층)
+    </p>
+    <span id="musicHint" class="music-hint">화면을 한 번 터치하면 음악이 시작돼요</span>
+  </header>
+
+  <div class="divider"></div>
+
+  <!-- DATE & CALENDAR -->
+  <section class="reveal" aria-label="예식 날짜">
+    <div class="cal-block">
+      <h2 class="cal-head">2027. 06</h2>
+      <p class="cal-sub">토요일 오후 3시 30분</p>
+      <div class="cal-grid" aria-hidden="true">
+        <div class="cal-dow">일</div>
+        <div class="cal-dow">월</div>
+        <div class="cal-dow">화</div>
+        <div class="cal-dow">수</div>
+        <div class="cal-dow">목</div>
+        <div class="cal-dow">금</div>
+        <div class="cal-dow">토</div>
+        <!-- June 1, 2027 is Tuesday -->
+        <div class="cal-day"></div>
+        <div class="cal-day"></div>
+        <div class="cal-day">1</div>
+        <div class="cal-day">2</div>
+        <div class="cal-day">3</div>
+        <div class="cal-day">4</div>
+        <div class="cal-day">5</div>
+        <div class="cal-day sun">6</div>
+        <div class="cal-day">7</div>
+        <div class="cal-day">8</div>
+        <div class="cal-day">9</div>
+        <div class="cal-day">10</div>
+        <div class="cal-day">11</div>
+        <div class="cal-day target">12</div>
+        <div class="cal-day sun">13</div>
+        <div class="cal-day">14</div>
+        <div class="cal-day">15</div>
+        <div class="cal-day">16</div>
+        <div class="cal-day">17</div>
+        <div class="cal-day">18</div>
+        <div class="cal-day">19</div>
+        <div class="cal-day sun">20</div>
+        <div class="cal-day">21</div>
+        <div class="cal-day">22</div>
+        <div class="cal-day">23</div>
+        <div class="cal-day">24</div>
+        <div class="cal-day">25</div>
+        <div class="cal-day">26</div>
+        <div class="cal-day sun">27</div>
+        <div class="cal-day">28</div>
+        <div class="cal-day">29</div>
+        <div class="cal-day">30</div>
+      </div>
+      <p class="dday" id="ddayText">우리의 날까지 <span>D-</span></p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- GALLERY -->
+  <section aria-label="사진">
+    <div class="gallery">
+      <figure class="photo-item reveal">
+        <img src="images/photo6_hallway_walk.jpg" alt="복도를 함께 걷는 모습" data-full>
+      </figure>
+
+      <div class="photo-row reveal">
+        <img src="images/photo4_hallway_bouquet.jpg" alt="부케를 들고 마주 본 모습" data-full>
+        <img src="images/photo5_elevator_kiss.jpg" alt="엘리베이터 안 커플 사진" data-full>
+      </div>
+
+      <figure class="photo-item reveal">
+        <img src="images/photo7_bed_jump.jpg" alt="함께 웃으며 뛰는 모습" data-full>
+      </figure>
+
+      <figure class="photo-item reveal">
+        <img src="images/photo2_night_road.jpg" alt="가로등 아래 밤길" data-full>
+      </figure>
+
+      <figure class="photo-item reveal">
+        <img src="images/photo3_snow.jpg" alt="눈밭에 나란히 누워 웃는 모습" data-full>
+      </figure>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- LOCATION -->
+  <section class="reveal" aria-label="오시는 길">
+    <div class="venue-head">
+      <h2 class="sec-title">오시는 길</h2>
+      <p class="venue-name">부천 라포레웨딩홀</p>
+      <p class="venue-addr">경기도 부천시 원미구 길주로 125 다승프라자 7층~8층</p>
+    </div>
+
+    <div class="map-box">
+      <iframe
+        src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m3!2m1!1s37.506153,126.756356!6i16!3m1!1sko!5m1!1sko"
+        title="부천 라포레웨딩홀 위치 지도"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen></iframe>
+    </div>
+
+    <div class="map-links">
+      <a class="map-link" href="https://map.naver.com/p/search/%EB%9D%BC%ED%8F%AC%EB%A0%88%EC%9B%A8%EB%94%A9%ED%99%80">네이버지도</a>
+      <a class="map-link" href="https://maps.google.com/?cid=10626098775844481344&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA">구글지도</a>
+      <a class="map-link" href="https://map.kakao.com/link/search/%EB%9D%BC%ED%8F%AC%EB%A0%88%EC%9B%A8%EB%94%A9%ED%99%80">카카오맵</a>
+    </div>
+
+    <div class="addr-box">
+      경기도 부천시 원미구 길주로 125 다승프라자 7층~8층
+      <small>주소를 길게 눌러 복사하실 수 있어요</small>
+    </div>
+
+    <ul class="way-list">
+      <li>
+        <strong>지하철</strong>
+        7호선 상동역 8번 출구 도보 약 1분 (다승프라자 7~8층)
+      </li>
+      <li>
+        <strong>주차 안내</strong>
+        일반 하객 제2주차장 ‘부천테크노파크 2단지’<br>
+        경기 부천시 원미구 송내대로 388 (후문에서 셔틀버스 운행)
+      </li>
+      <li>
+        <strong>문의</strong>
+        <a href="tel:0323237700">032-323-7700</a>
+      </li>
+    </ul>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CLOSING LETTER -->
+  <section class="reveal" aria-label="드리는 말씀">
+    <div class="letter">
+      <div class="letter-text">
+        <p>
+          저는 집을 좋아합니다<br>
+          밖에서는 가면을 써서 사회생활을 하지만<br>
+          집에 오면 그럴 필요가 없으니까요<br>
+          행복한척 괜찮은 척 을 해야하지만<br>
+          집에서는 그럴 필요없으니까요<br>
+          그래서 집을 좋아합니다
+        </p>
+        <p>
+          서로가 서로에게 집같은 존재입니다<br>
+          충전하고 힐링하고 아무말 하지않아도 위로가 되는<br>
+          그런 사람과 함께 하려고 합니다<br>
+          응원부탁드려요
+        </p>
+      </div>
+      <div class="letter-sign">명웅 · 예지 드림</div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    2027. 06. 12 · 부천 라포레웨딩홀
+  </footer>
+</main>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+  (function () {
+    // 1. Background music: try autoplay immediately, fallback seamlessly to first user gesture
+    var bgm = document.getElementById("bgm");
+    var musicBtn = document.getElementById("musicBtn");
+    var musicLabel = document.getElementById("musicLabel");
+    var musicHint = document.getElementById("musicHint");
+    var userPaused = false;
+
+    function updateMusicUI(playing) {
+      musicBtn.classList.toggle("playing", playing);
+      musicLabel.textContent = playing ? "음악 켬" : "음악";
+      if (playing && musicHint) {
+        musicHint.classList.add("hidden");
+      }
+    }
+
+    function tryPlay() {
+      if (userPaused) return;
+      var p = bgm.play();
+      if (p && typeof p.then === "function") {
+        p.then(function () {
+          updateMusicUI(true);
+        }).catch(function () {
+          updateMusicUI(false);
+        });
+      }
+    }
+
+    bgm.volume = 0.72;
+    bgm.addEventListener("play", function () { updateMusicUI(true); });
+    bgm.addEventListener("pause", function () { updateMusicUI(false); });
+
+    tryPlay();
+
+    var unlockEvents = ["touchstart", "pointerdown", "click", "scroll"];
+    function unlock() {
+      if (!userPaused && bgm.paused) {
+        tryPlay();
+      }
+      if (!bgm.paused) {
+        unlockEvents.forEach(function (ev) {
+          window.removeEventListener(ev, unlock, true);
+        });
+      }
+    }
+    unlockEvents.forEach(function (ev) {
+      window.addEventListener(ev, unlock, { passive: true, capture: true });
+    });
+
+    musicBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (bgm.paused) {
+        userPaused = false;
+        tryPlay();
+      } else {
+        userPaused = true;
+        bgm.pause();
+      }
+    });
+
+    // 2. D-Day calculation (2027-06-12)
+    var target = new Date(2027, 5, 12);
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
+    var ddayEl = document.getElementById("ddayText");
+    if (diffDays > 0) {
+      ddayEl.innerHTML = '우리의 날까지 <span>D-' + diffDays + '</span>';
+    } else if (diffDays === 0) {
+      ddayEl.innerHTML = '<span>오늘, 우리의 결혼식</span>';
+    } else {
+      ddayEl.innerHTML = '함께한 지 <span>D+' + Math.abs(diffDays) + '</span>';
+    }
+
+    // 3. Scroll reveal
+    var reveals = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+      reveals.forEach(function (el) {
+        if (!el.classList.contains("in")) io.observe(el);
+      });
+    } else {
+      reveals.forEach(function (el) { el.classList.add("in"); });
+    }
+
+    // 4. Tap-to-zoom lightbox
+    var lightbox = document.getElementById("lightbox");
+    var lightboxImg = document.getElementById("lightboxImg");
+    document.querySelectorAll("img[data-full]").forEach(function (img) {
+      img.addEventListener("click", function () {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add("open");
+      });
+    });
+    lightbox.addEventListener("click", function () {
+      lightbox.classList.remove("open");
+      lightboxImg.src = "";
+    });
+  })();
+</script>
+</body>
+</html>
